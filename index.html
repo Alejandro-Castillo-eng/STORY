@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reincorporación estudiantil 2023: ¿quién vuelve y por qué?</title>
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="canvas">
+        
+        <!-- =========================================================================
+           1. FRANJA SUPERIOR (Título + KPIs)
+           ========================================================================= -->
+        <header class="franja-superior">
+            <div class="canvas-brand-section">
+                <h1 class="canvas-title">Reincorporación estudiantil 2023: ¿quién vuelve y por qué?</h1>
+                <p class="canvas-subtitle">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Lienzo Único de Storytelling • UTP Analítica de Retención</span>
+                </p>
+            </div>
+            
+            <div class="kpis-container">
+                <div class="canvas-kpi-card">
+                    <span class="canvas-kpi-lbl">Total Matriculados</span>
+                    <span class="canvas-kpi-val" id="kpi-total-enrolled">37,581</span>
+                </div>
+                <div class="canvas-kpi-card emphasized">
+                    <span class="canvas-kpi-lbl">Total Reincorporados</span>
+                    <span class="canvas-kpi-val emp" id="kpi-total-reincorporated">1,788</span>
+                </div>
+                <div class="canvas-kpi-card emphasized">
+                    <span class="canvas-kpi-lbl">Tasa Reincorporación</span>
+                    <span class="canvas-kpi-val emp" id="kpi-rate-reincorporated">4.76%</span>
+                </div>
+                <div class="canvas-kpi-card risk">
+                    <span class="canvas-kpi-lbl">Con Cursos en Riesgo</span>
+                    <span class="canvas-kpi-val" id="kpi-rate-at-risk" style="color: var(--color-warning);">9.76%</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- =========================================================================
+           2. FRANJA MEDIA (Detalle de Factores vs Exploración y Correlación)
+           ========================================================================= -->
+        <section class="franja-media">
+            
+            <!-- Columna Izquierda: Factores Asociados (60% ancho) -->
+            <div class="col-factors">
+                
+                <!-- Factor 1: Pago de matrícula -->
+                <div class="factor-card">
+                    <h3 class="factor-title">Sin pago de matrícula → 12.3% de reincorporación, vs 3.3% con pago</h3>
+                    <div class="factor-chart-container">
+                        <canvas id="chart-factor-tuition"></canvas>
+                    </div>
+                </div>
+
+                <!-- Factor 2: Modalidad -->
+                <div class="factor-card">
+                    <h3 class="factor-title">Modalidad presencial concentra 6.64% de reincorporación, 8 veces más que remota</h3>
+                    <div class="factor-chart-container">
+                        <canvas id="chart-factor-mode"></canvas>
+                    </div>
+                </div>
+
+                <!-- Factor 3: Cursos en riesgo -->
+                <div class="factor-card">
+                    <h3 class="factor-title">Los reincorporados duplican el promedio de cursos en riesgo (0.27 vs 0.14)</h3>
+                    <div class="factor-chart-container">
+                        <canvas id="chart-factor-risk"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Columna Derecha: Exploración y Correlación (40% ancho) -->
+            <div class="col-exploration">
+                
+                <!-- Panel de Filtros (Slicers) -->
+                <div class="slicers-v-stack">
+                    <div class="section-subtitle">
+                        <i class="fa-solid fa-filter"></i>
+                        <span>Filtros del Lienzo</span>
+                    </div>
+                    
+                    <div class="slicer-v-group">
+                        <label class="slicer-v-label" for="filter-campus">Campus</label>
+                        <select class="slicer-v-select" id="filter-campus">
+                            <option value="ALL">Todos los Campus</option>
+                        </select>
+                    </div>
+
+                    <div class="slicer-v-group">
+                        <label class="slicer-v-label" for="filter-age">Rango de Edad</label>
+                        <select class="slicer-v-select" id="filter-age">
+                            <option value="ALL">Todas las Edades</option>
+                        </select>
+                    </div>
+
+                    <div class="slicer-v-group">
+                        <label class="slicer-v-label" for="filter-program">Carrera / Especialidad</label>
+                        <select class="slicer-v-select" id="filter-program">
+                            <option value="ALL">Todas las Carreras</option>
+                        </select>
+                    </div>
+
+                    <div class="slicer-v-group">
+                        <label class="slicer-v-label" for="filter-gender">Género</label>
+                        <select class="slicer-v-select" id="filter-gender">
+                            <option value="ALL">Todos los Géneros</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-v-reset" id="btn-reset-filters">
+                        <i class="fa-solid fa-arrow-rotate-left"></i>
+                        <span>Limpiar Filtros</span>
+                    </button>
+                </div>
+
+                <!-- Distribución de Género Pie Chart -->
+                <div class="heatmap-container-box">
+                    <div class="section-subtitle" style="margin-bottom: 6px;">
+                        <i class="fa-solid fa-venus-mars"></i>
+                        <span>Distribución de Género</span>
+                    </div>
+                    <div class="factor-chart-container" style="height: 130px; margin-top: 8px;">
+                        <canvas id="chart-gender"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =========================================================================
+           3. FRANJA INFERIOR (Perfil de Riesgo + Conclusión)
+           ========================================================================= -->
+        <footer class="franja-inferior">
+            
+            <!-- Tabla de Perfil Combinado -->
+            <div class="combined-risk-card">
+                <h3 class="combined-risk-title">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Perfil Combinado de Mayor Riesgo de Reincorporación</span>
+                </h3>
+                <div class="matrix-table-wrapper">
+                    <table class="matrix-table" id="table-risk-profiles">
+                        <thead>
+                            <tr>
+                                <th>Campus</th>
+                                <th>Modalidad de Estudio</th>
+                                <th>Tiene Riesgo Académico</th>
+                                <th class="sortable" data-sort="total">Total Casos <i class="fa-solid fa-sort"></i></th>
+                                <th class="sortable" data-sort="reinc">Reincorporados <i class="fa-solid fa-sort"></i></th>
+                                <th class="sortable active" data-sort="rate">Tasa Reinc. <i class="fa-solid fa-sort-down"></i></th>
+                                <th>Propensión</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Generado por JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Recomendación / Conclusión -->
+            <div class="conclusion-card">
+                <div class="conclusion-header">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>Hallazgo Clave y Recomendación</span>
+                </div>
+                <div class="conclusion-content">
+                    <p>
+                        El perfil con mayor probabilidad de reincorporación combina: <strong>sin pago registrado</strong>, <strong>modalidad presencial</strong>, campus <strong>Arequipa</strong> o <strong>Lima Centro</strong>, edad de <strong>24 a 29 años</strong> y presencia de <strong>cursos en riesgo académico</strong>.
+                    </p>
+                    <p style="margin-top: 10px;">
+                        <strong>Recomendación</strong>: Estos subgrupos específicos deben priorizarse de manera inmediata en las estrategias de financiamiento temprano, planes de tutoría activa y bienestar estudiantil para mitigar el rezago académico.
+                    </p>
+                </div>
+            </div>
+
+        </footer>
+
+    </div>
+
+    <!-- Script de Aplicación -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

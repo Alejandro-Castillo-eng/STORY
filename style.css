@@ -1,0 +1,520 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    /* Color Palette */
+    --bg-primary: #0b0f19;
+    --bg-secondary: #131b2e;
+    --bg-card: rgba(22, 30, 49, 0.6);
+    --border-color: rgba(255, 255, 255, 0.06);
+    --border-hover: rgba(255, 255, 255, 0.12);
+    
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    /* Branding & Storytelling Focus Colors */
+    --color-emphasis: #ff6b6b;          /* Coral/Red-orange: Emphasis for Reincorporado */
+    --color-emphasis-rgb: 255, 107, 107;
+    --color-neutral-accent: #475569;    /* Slate/Muted Grey: Neutral comparison for Regulars */
+    --color-neutral-accent-rgb: 71, 85, 105;
+    
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-info: #06b6d4;
+    
+    /* Border Radius */
+    --border-radius-sm: 6px;
+    --border-radius-md: 12px;
+    --border-radius-lg: 18px;
+    
+    /* Animations */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* Fullscreen Canvas Container (16:9 ratio layout guidelines) */
+.canvas {
+    width: 100%;
+    max-width: 1600px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* ---------------------------------------------------------
+   1. FRANJA SUPERIOR (Título + KPIs)
+   --------------------------------------------------------- */
+.franja-superior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 16px 24px;
+    gap: 20px;
+}
+
+.canvas-brand-section {
+    flex: 1;
+    min-width: 320px;
+}
+
+.canvas-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(to right, #ffffff, #cbd5e1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+}
+
+.canvas-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.canvas-subtitle i {
+    color: var(--color-emphasis);
+}
+
+.kpis-container {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.canvas-kpi-card {
+    background: rgba(255, 255, 255, 0.02);
+    border-left: 3px solid var(--color-neutral-accent);
+    padding: 8px 16px;
+    min-width: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: var(--transition-fast);
+}
+
+.canvas-kpi-card:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* KPI 2 & 3 representing Reincorporation receive the Emphasis Color */
+.canvas-kpi-card.emphasized {
+    border-left-color: var(--color-emphasis);
+}
+
+.canvas-kpi-card.risk {
+    border-left-color: var(--color-warning);
+}
+
+.canvas-kpi-lbl {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.canvas-kpi-val {
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.canvas-kpi-val.emp {
+    color: var(--color-emphasis);
+}
+
+/* ---------------------------------------------------------
+   2. FRANJA MEDIA (Bloque de Factores vs Exploración)
+   --------------------------------------------------------- */
+.franja-media {
+    display: grid;
+    grid-template-columns: 6fr 4fr;
+    gap: 16px;
+}
+
+/* Columna Izquierda: Factores (60%) */
+.col-factors {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.factor-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 14px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    backdrop-filter: blur(10px);
+}
+
+.factor-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    border-left: 3px solid var(--color-emphasis);
+    padding-left: 8px;
+}
+
+.factor-chart-container {
+    position: relative;
+    height: 110px; /* Highly compact stacked height */
+    width: 100%;
+}
+
+/* Columna Derecha: Slicers + Correlation (40%) */
+.col-exploration {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 16px 20px;
+}
+
+.section-subtitle {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.section-subtitle i {
+    color: var(--color-info);
+}
+
+/* Vertical Slicers Panel */
+.slicers-v-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.slicer-v-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.slicer-v-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.slicer-v-select {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.8rem;
+    outline: none;
+    cursor: pointer;
+    width: 100%;
+    transition: var(--transition-fast);
+}
+
+.slicer-v-select:focus, .slicer-v-select:hover {
+    border-color: var(--color-emphasis);
+}
+
+.btn-v-reset {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px dashed var(--border-color);
+    padding: 6px 12px;
+    border-radius: var(--border-radius-sm);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 4px;
+    transition: var(--transition-fast);
+}
+
+.btn-v-reset:hover {
+    color: white;
+    border-color: var(--color-emphasis);
+    background-color: rgba(255, 107, 107, 0.05);
+}
+
+/* Heatmap Custom Grid styling */
+.heatmap-container-box {
+    margin-top: 12px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.heatmap-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2px;
+    background-color: var(--bg-primary);
+    padding: 4px;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--border-color);
+    flex: 1;
+}
+
+.heatmap-header-cell {
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    word-break: break-word;
+    min-height: 25px;
+}
+
+.heatmap-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    color: white;
+    padding: 4px;
+    cursor: default;
+    transition: var(--transition-fast);
+}
+
+.heatmap-cell:hover {
+    transform: scale(1.03);
+    z-index: 2;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+}
+
+.heatmap-cell-val {
+    font-size: 0.75rem;
+    font-weight: 800;
+}
+
+/* ---------------------------------------------------------
+   3. FRANJA INFERIOR (Perfil de Riesgo + Conclusión)
+   --------------------------------------------------------- */
+.franja-inferior {
+    display: grid;
+    grid-template-columns: 6.5fr 3.5fr;
+    gap: 16px;
+}
+
+/* Tabla de Perfil Combinado */
+.combined-risk-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-md);
+    padding: 16px 20px;
+    backdrop-filter: blur(10px);
+}
+
+.combined-risk-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.combined-risk-title i {
+    color: var(--color-warning);
+}
+
+.matrix-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-sm);
+    background-color: var(--bg-primary);
+}
+
+.matrix-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    text-align: left;
+}
+
+.matrix-table th {
+    background-color: rgba(255, 255, 255, 0.02);
+    color: var(--text-primary);
+    font-weight: 600;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.matrix-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+}
+
+.matrix-table tr:hover td {
+    background-color: rgba(255, 255, 255, 0.01);
+    color: white;
+}
+
+.badge-risk {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.badge-risk.high {
+    background-color: rgba(255, 107, 107, 0.15);
+    color: var(--color-emphasis);
+}
+
+.badge-risk.medium {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: var(--color-warning);
+}
+
+.badge-risk.low {
+    background-color: rgba(16, 185, 129, 0.15);
+    color: var(--color-success);
+}
+
+/* Conclusión / Recomendación Box */
+.conclusion-card {
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.08) 0%, rgba(19, 27, 46, 0.5) 100%);
+    border: 1px solid rgba(255, 107, 107, 0.18);
+    border-radius: var(--border-radius-md);
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.conclusion-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    color: var(--color-emphasis);
+}
+
+.conclusion-content {
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.conclusion-content strong {
+    color: white;
+    font-weight: 600;
+}
+
+/* Sortable Table Headers */
+th.sortable {
+    cursor: pointer;
+    user-select: none;
+    transition: var(--transition-fast);
+}
+
+th.sortable:hover {
+    color: var(--color-emphasis);
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+th.sortable i {
+    margin-left: 6px;
+    font-size: 0.65rem;
+    opacity: 0.4;
+    transition: var(--transition-fast);
+}
+
+th.sortable.active {
+    color: var(--color-emphasis);
+    font-weight: 700;
+}
+
+th.sortable.active i {
+    opacity: 1;
+    color: var(--color-emphasis);
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    .franja-media, .franja-inferior {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .franja-superior {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .kpis-container {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+    .canvas-kpi-card {
+        flex: 1;
+        min-width: 120px;
+    }
+}

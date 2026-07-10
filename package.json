@@ -1,0 +1,12 @@
+{
+  "name": "dashboard-storytelling-utp",
+  "version": "1.0.0",
+  "description": "Storytelling Dashboard for Student Retention and Reincorporation",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python server.py",
+    "serve": "npx -y http-server -p 8000 -o"
+  },
+  "author": "Antigravity",
+  "license": "MIT"
+}
